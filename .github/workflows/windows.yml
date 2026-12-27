@@ -1,0 +1,16 @@
+name: Build Windows EXE
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build -- --publish never
+      - uses: actions/upload-artifact@v6
+        with:
+          name: FriendOrFoe-Windows
+          path: dist/FriendOrFoe.exe
